@@ -9,23 +9,18 @@ const bench = common.createBenchmark(main, {
   n: [5e6],
 });
 
-function main({ name, n, all }) {
+async function main({ name, n, all }) {
   if (all === 'true') {
     const opts = { all: true };
     bench.start();
-    (async function cb() {
-      for (let i = 0; i < n; i++) {
-        await lookup(name, opts);
-      }
-    })();
-    bench.end(n);
+    for (let i = 0; i < n; i++) {
+      await lookup(name, opts);
+    }
   } else {
     bench.start();
-    (async function cb() {
-      for (let i = 0; i < n; i++) {
-        await lookup(name);
-      }
-    })();
-    bench.end(n);
+    for (let i = 0; i < n; i++) {
+      await lookup(name);
+    }
   }
+  bench.end(n);
 }
